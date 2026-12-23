@@ -1,4 +1,4 @@
-// Copied from atreyakamat/stixnvibes-nv src/lib/phone.ts (a62a018). Don't edit here:
+// Copied from atreyakamat/stixnvibes-nv src/lib/phone.ts (d78fb61). Don't edit here:
 // change it in the shop, then run scripts/sync-shared.sh.
 /**
  * Indian mobile numbers as 10 digits. Accepts what people actually type:

@@ -1,4 +1,4 @@
-// Copied from atreyakamat/stixnvibes-nv src/lib/money.ts (a62a018). Don't edit here:
+// Copied from atreyakamat/stixnvibes-nv src/lib/money.ts (d78fb61). Don't edit here:
 // change it in the shop, then run scripts/sync-shared.sh.
 const inr = new Intl.NumberFormat("en-IN", {
   style: "currency",
