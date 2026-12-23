@@ -1,4 +1,4 @@
-// Copied from atreyakamat/stixnvibes-nv src/lib/shipping.ts (a62a018). Don't edit here:
+// Copied from atreyakamat/stixnvibes-nv src/lib/shipping.ts (d78fb61). Don't edit here:
 // change it in the shop, then run scripts/sync-shared.sh.
 // India Post shipping: every parcel goes by Speed Post or registered post,
 // with a consignment number like EE123456789IN.

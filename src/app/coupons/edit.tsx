@@ -22,6 +22,12 @@ function toForm(c?: Coupon) {
     source: c?.source ?? "",
     startsAt: isoToIstInput(c?.startsAt ?? null).replace("T", " "),
     endsAt: isoToIstInput(c?.endsAt ?? null).replace("T", " "),
+    // Sent back unchanged unless edited, so saving here never wipes what was set on the web admin.
+    freeStickers: c?.freeStickers ? String(c.freeStickers) : "",
+    bonusAbove: c?.bonusAbovePaise ? rupeesField(c.bonusAbovePaise) : "",
+    bonusStickers: c?.bonusStickers ? String(c.bonusStickers) : "",
+    appOnly: c?.appOnly ?? false,
+    firstOrderOnly: c?.firstOrderOnly ?? false,
     active: c?.active ?? true,
   };
 }
@@ -76,6 +82,17 @@ export default function EditCoupon() {
             <Field label="Ends" value={f.endsAt} onChangeText={(v) => set("endsAt", v)} placeholder="2026-11-15" keyboardType="numbers-and-punctuation" />
           </View>
         </Row>
+        <Row>
+          <View style={{ flex: 1 }}>
+            <Field label="Free stickers" value={f.freeStickers} onChangeText={(v) => set("freeStickers", v)} keyboardType="number-pad" hint="Added to the order. Blank = none" />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Field label="Bonus from (₹)" value={f.bonusAbove} onChangeText={(v) => set("bonusAbove", v)} keyboardType="decimal-pad" hint="Orders this big get bonus stickers" />
+          </View>
+        </Row>
+        <Field label="Bonus stickers" value={f.bonusStickers} onChangeText={(v) => set("bonusStickers", v)} keyboardType="number-pad" hint="Blank = no bonus" />
+        <Toggle label="App orders only" value={f.appOnly} onChange={(v) => set("appOnly", v)} />
+        <Toggle label="First order only" value={f.firstOrderOnly} onChange={(v) => set("firstOrderOnly", v)} />
         <Toggle label="On" value={f.active} onChange={(v) => set("active", v)} />
       </View>
       <Gap h={space.xl} />
